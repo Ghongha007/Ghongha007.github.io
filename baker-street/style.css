@@ -41,7 +41,7 @@ a { color: var(--gold); }
 .panel p { line-height: 1.65; color: #d9dcd8; }
 .panel .lede { font-size: 19px; color: #fff; line-height: 1.45; }
 .close { position: absolute; top: 18px; right: 20px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; line-height: 1; }
-.mug { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); filter: grayscale(.25) contrast(1.05); float: right; margin: 0 0 12px 16px; }
+.mug { width: 120px; height: 120px; object-fit: cover; object-position: 44% 36%; border-radius: 50%; border: 2px solid var(--gold); filter: grayscale(.25) contrast(1.05); float: right; margin: 0 0 12px 16px; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { border: 1px solid rgba(255,255,255,.18); padding: 6px 10px; border-radius: 999px; font-size: 13px; color: #e8ebe7; }
 .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid rgba(227,180,90,.45); }

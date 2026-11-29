@@ -4,14 +4,14 @@ export const PERSON = {
   title: "OSINT Journalist & Open-Source Investigator",
   role: "Chief Investigation Officer, OSINT JOURNO",
   line: "Tracking conflict, surveillance and information operations through open sources and satellite imagery.",
-  photo: "../diptiya.jpg",
+  photo: "../portrait.jpg",
 };
 
 // Each clue is one object in the room. `deduce` is the floating "deduction" text shown on hover.
 export const CLUES = {
   violin: {
     title: "The Profile", deduce: ["Violin, left on the chair", "Owner: thinks while she plays", "Subject: OSINT journalist"],
-    html: `<img class="mug" src="../diptiya.jpg" alt="Dipti Yadav">
+    html: `<img class="mug" src="../portrait.jpg" alt="Dipti Yadav">
       <p class="lede">OSINT journalist specialising in China, defence, maritime security, human rights and digital privacy.</p>
       <p>Comfortable working with satellite imagery, flight and ship trackers, corporate records and social media data to unpack complex narratives, and known for clear, visually rich explainer graphics that make technical and geopolitical investigations accessible.</p>
       <h4>Focus areas</h4><ul class="tags"><li>China &amp; Xinjiang</li><li>Defence &amp; military logistics</li><li>Maritime &amp; aviation OSINT</li><li>Human rights violations</li><li>Disinformation &amp; propaganda</li><li>Privacy &amp; data security</li></ul>`,
