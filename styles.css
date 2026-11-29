@@ -108,7 +108,7 @@ main { padding-top: 72px; padding-bottom: 56px; }
   background: conic-gradient(from 210deg, #e3b45a, #7a5a22 25%, #e3b45a 50%, #5a3e14 75%, #e3b45a); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
 .dot-portrait canvas, .dot-portrait img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 50%; }
 .dot-portrait canvas { background: radial-gradient(circle at 50% 40%, #16181d, #0a0b0e 75%); cursor: crosshair; touch-action: pan-y; }
-.dot-portrait img { object-fit: cover; filter: sepia(0.15) contrast(1.05); }
+.dot-portrait img { object-fit: cover; object-position: 48% 32%; filter: sepia(0.15) contrast(1.05); }
 .dot-portrait.is-dots img { opacity: 0; pointer-events: none; }
 html[data-theme="light"] .dot-portrait canvas { background: radial-gradient(circle at 50% 40%, #fbf6ea, #efe5cf 80%); }
 .photo-caption { display: flex; align-items: center; gap: 10px; max-width: 400px; padding: 8px 14px; border: 1px solid var(--border); background: var(--soft); border-radius: 2px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; line-height: 1.5; }
