@@ -116,6 +116,12 @@ html[data-theme="light"] .dot-portrait canvas { background: radial-gradient(circ
 .dot--live { background: var(--red); box-shadow: 0 0 10px var(--red); animation: live 2.4s ease-in-out infinite; }
 @keyframes live { 50% { opacity: 0.35; } }
 
+/* glowing fireflies drawn over the hero; they never catch clicks */
+.hero { position: relative; }
+.hero > * { position: relative; z-index: 1; }
+.hero > .fireflies { position: absolute; z-index: 2; inset: -60px -40px; width: calc(100% + 80px); height: calc(100% + 120px); pointer-events: none; }
+@media (max-width: 860px) { .hero > .fireflies { inset: -20px -16px; width: calc(100% + 32px); height: calc(100% + 40px); } }
+
 /* Start here: three equal cards ----------------------------------------- */
 .start-here { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 56px 0 var(--section); }
 .palace-link { --c: var(--accent); display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-radius: var(--radius);
