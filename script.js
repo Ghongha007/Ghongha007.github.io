@@ -76,7 +76,7 @@
 })();
 
 // Dot portrait -------------------------------------------------------------
-// Redraws portrait.jpg as dots on a canvas, in the photo's own warm colours. The grey wall is removed by filling in
+// Redraws portrait.jpg as gold dots on a canvas. The grey wall is removed by filling in
 // from the photo's edges; the dots fly into place, then breathe gently and move away from the pointer.
 // The plain photo stays underneath as a fallback.
 (function () {
@@ -86,8 +86,8 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CROP = { x: 40, y: 160, s: 880 };      // square around head and shoulders, in the 1080 x 1440 photo
-  const N = 100;                               // dots across
+  const CROP = { x: 0, y: 70, s: 1080 };       // whole head and shoulders, centred, in the 1080 x 1440 photo
+  const N = 104;                               // dots across
   let dots = [], size = 0, dpr = 1, t0 = 0, running = false, visible = true, raf = 0;
   const ptr = { x: -1e4, y: -1e4 };
   const cl = (v) => Math.min(1, Math.max(0, v));
@@ -117,6 +117,8 @@
       const cx = x / (N - 1) - 0.5, cy = y / (N - 1) - 0.5, edge = Math.hypot(cx, cy);
       if (edge > 0.49) continue;                                  // inside the round frame
       m *= Math.min(1, (0.49 - edge) * 16);
+      m *= cl((0.97 - y / (N - 1)) / 0.2);                        // fade out toward the bottom, like a bust
+      if (m < 0.06) continue;
       const r = d[k * 4], g = d[k * 4 + 1], b = d[k * 4 + 2];
       out.push({ u: (x + 0.5) / N, v: (y + 0.5) / N, r, g, b, L: (0.3 * r + 0.55 * g + 0.15 * b) / 255, m,
         ph: Math.random() * 6.28, dl: Math.random() });
@@ -135,13 +137,14 @@
     const cell = size / N;
     dots.forEach((p) => {
       p.hx = p.u * size; p.hy = p.v * size;
-      // gentle sizes so dark areas (hair, eyes) still show as dots instead of holes
-      const tone = light ? 1 - p.L : p.L;
-      p.rad = cell * 0.5 * p.m * (0.5 + 0.5 * Math.pow(tone, 0.7));
-      // the photo's own colours, lifted on the dark background and warmed slightly toward gold
-      let c = [p.r, p.g, p.b];
-      if (!light) c = c.map((v) => 38 + v * 1.12);
-      c = c.map((v, j) => Math.round(Math.min(255, v * 0.86 + [227, 180, 90][j] * 0.14)));
+      // stretch the photo's light range (hair ~0.14, lit skin ~0.65) so dark areas become dim gold, not holes
+      const l0 = cl((p.L - 0.1) / 0.55), Ln = l0 * l0 * (3 - 2 * l0);   // smoothstep: a little more mid-tone contrast
+      const tone = light ? 1 - Ln : Ln;
+      p.rad = cell * 0.5 * p.m * (0.42 + 0.58 * Math.pow(tone, 0.8));
+      // gold, from deep bronze in the shadows to pale gold in the light (ink browns on the light theme)
+      const lo = light ? [58, 48, 40] : [112, 82, 32], hi = light ? [138, 90, 28] : [250, 226, 168];
+      const k = light ? tone : 0.12 + 0.88 * tone;
+      const c = lo.map((v, j) => Math.round(v + (hi[j] - v) * k));
       p.col = `rgb(${c[0]},${c[1]},${c[2]})`;
       if (p.x === undefined) { const a = Math.random() * 6.28, rr = size * (0.25 + Math.random() * 0.45); p.x = size / 2 + Math.cos(a) * rr; p.y = size / 2 + Math.sin(a) * rr; p.vx = p.vy = 0; }
     });
