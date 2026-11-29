@@ -954,3 +954,11 @@ html[data-theme="light"] .expo-link:hover, html[data-theme="light"] .expo-link:f
 html[data-theme="light"] .expo-link .palace-kicker { color: #15803d; }
 .expo-link:hover .palace-title, .expo-link:focus-visible .palace-title { text-decoration-color: currentColor; }
 .palace-link + .expo-link { margin-top: 10px; }
+.globe-link { border-color: rgba(45, 196, 178, 0.5); background: linear-gradient(120deg, rgba(45, 196, 178, 0.10), rgba(56, 189, 248, 0.05)); }
+.globe-link:hover, .globe-link:focus-visible { border-color: #2dc4b2; }
+.globe-link .palace-kicker { color: #2dc4b2; }
+html[data-theme="light"] .globe-link { border-color: rgba(15, 118, 110, 0.45); background: linear-gradient(120deg, rgba(15, 118, 110, 0.08), rgba(14, 116, 144, 0.04)); }
+html[data-theme="light"] .globe-link:hover, html[data-theme="light"] .globe-link:focus-visible { border-color: #0f766e; }
+html[data-theme="light"] .globe-link .palace-kicker { color: #0f766e; }
+.globe-link:hover .palace-title, .globe-link:focus-visible .palace-title { text-decoration-color: currentColor; }
+.palace-link + .globe-link { margin-top: 10px; }
