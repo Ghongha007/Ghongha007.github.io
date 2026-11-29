@@ -7,14 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=expo-1" />
+  <link rel="stylesheet" href="styles.css?v=2026-11-29" />
 </head>
 <body>
   <header class="top-nav">
-    <div class="logo-mark">
+   <div class="wrap nav-inner">
+    <a class="logo-mark" href="#top">
       <span class="logo-dot"></span>
       <span class="logo-text">OSINT JOURNO</span>
-    </div>
+    </a>
     <nav class="nav-links">
       <a href="#profile">Profile</a>
       <a href="#experience">Experience</a>
@@ -25,9 +26,10 @@
       <span class="theme-icon theme-icon--moon">●</span>
       <span class="theme-icon theme-icon--sun">☼</span>
     </button>
+   </div>
   </header>
 
-  <main>
+  <main class="wrap">
     <section class="hero" id="top">
       <div class="hero-text">
         <p class="eyebrow">Open-Source Investigation · Verification · Geospatial Analysis</p>
@@ -39,21 +41,6 @@
           <a class="primary-link" href="https://www.osintjourno.com/" target="_blank" rel="noopener noreferrer">
             OSINT JOURNO
           </a>
-          <a class="palace-link" href="baker-street/">
-            <span class="palace-kicker">New · interactive</span>
-            <span class="palace-title">Enter the Mind Palace</span>
-            <span class="palace-sub">The same portfolio as a 3D Baker Street study. Every object is a clue.</span>
-          </a>
-          <a class="palace-link expo-link" href="https://expo.osintjourno.com" target="_blank" rel="noopener noreferrer">
-            <span class="palace-kicker">Free · 3D game</span>
-            <span class="palace-title">Play OSINT Expo</span>
-            <span class="palace-sub">An expo I built for learning OSINT: ten stalls, hands-on labs, a case to solve, CTFs and live talks.</span>
-          </a>
-          <a class="palace-link globe-link" href="https://ghongha007.github.io/osint-globe/" target="_blank" rel="noopener noreferrer">
-            <span class="palace-kicker">Free · country lists</span>
-            <span class="palace-title">Spin the OSINT Globe</span>
-            <span class="palace-sub">Pick a country, get its checked list of public records and open-data sources.</span>
-          </a>
           <div class="org-social">
             <span class="org-label">OSINT JOURNO:</span>
             <a class="pill-link" href="https://www.instagram.com/osint_journo/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -63,14 +50,33 @@
         </div>
       </div>
       <div class="hero-photo">
-        <div class="photo-frame">
-          <img src="diptiya.jpg" alt="Portrait of Dipti Yadav" loading="lazy" />
+        <div class="photo-frame dot-portrait" id="dot-portrait">
+          <canvas aria-hidden="true"></canvas>
+          <img src="diptiya.jpg" alt="Portrait of Dipti Yadav" />
         </div>
         <div class="photo-caption">
           <span class="dot dot--live"></span>
           <span>Monitoring China, military build-up &amp; human rights from open sources.</span>
         </div>
       </div>
+    </section>
+
+    <section class="start-here" aria-label="Projects to try">
+          <a class="palace-link" href="baker-street/">
+        <span class="palace-kicker">New · interactive</span>
+        <span class="palace-title">Enter the Mind Palace</span>
+        <span class="palace-sub">The same portfolio as a 3D Baker Street study. Every object is a clue.</span>
+      </a>
+      <a class="palace-link expo-link" href="https://expo.osintjourno.com" target="_blank" rel="noopener noreferrer">
+        <span class="palace-kicker">Free · 3D game</span>
+        <span class="palace-title">Play OSINT Expo</span>
+        <span class="palace-sub">An expo I built for learning OSINT: ten stalls, hands-on labs, a case to solve, CTFs and live talks.</span>
+      </a>
+      <a class="palace-link globe-link" href="https://ghongha007.github.io/osint-globe/" target="_blank" rel="noopener noreferrer">
+        <span class="palace-kicker">Free · country lists</span>
+        <span class="palace-title">Spin the OSINT Globe</span>
+        <span class="palace-sub">Pick a country, get its checked list of public records and open-data sources.</span>
+      </a>
     </section>
 
     <section id="profile" class="panel panel--split">
@@ -119,13 +125,13 @@
         <h2>Languages</h2>
         <p>I enjoy learning languages and working across information ecosystems.</p>
         <ul class="language-list">
-          <li><strong>Hindi</strong> – Native</li>
-          <li><strong>English</strong> – Professional</li>
-          <li><strong>Tibetan</strong> – Certificate of proficiency (Nalanda University)</li>
-          <li><strong>Korean</strong> – Basic reading &amp; conversation</li>
-          <li><strong>Bengali</strong> – Basic</li>
-          <li><strong>Mandarin</strong> – Basic OSINT research &amp; communication</li>
-          <li><strong>Russian script</strong> – Reading familiarity for OSINT sources</li>
+          <li><strong>Hindi</strong><span>Native</span></li>
+          <li><strong>English</strong><span>Professional</span></li>
+          <li><strong>Tibetan</strong><span>Certificate of proficiency (Nalanda University)</span></li>
+          <li><strong>Korean</strong><span>Basic reading &amp; conversation</span></li>
+          <li><strong>Bengali</strong><span>Basic</span></li>
+          <li><strong>Mandarin</strong><span>Basic OSINT research &amp; communication</span></li>
+          <li><strong>Russian script</strong><span>Reading familiarity for OSINT sources</span></li>
         </ul>
       </div>
     </section>
@@ -312,7 +318,6 @@
         </a>
       </div>
     </section>
-  </main>
 
   <section id="contact" class="panel panel--contact">
     <h2>Contact &amp; profiles</h2>
@@ -340,11 +345,12 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <p>© <span id="year"></span> Dipti Yadav · OSINT journalist &amp; open-source investigator.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2026-11-29"></script>
 </body>
 </html>
