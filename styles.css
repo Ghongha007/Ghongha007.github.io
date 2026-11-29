@@ -72,7 +72,7 @@ h3 { font-family: var(--font-sans); font-weight: 600; color: var(--strong); marg
 /* Navigation ------------------------------------------------------------- */
 .top-nav { position: sticky; top: 0; z-index: 20; background: var(--nav); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .nav-inner { display: flex; align-items: center; gap: 24px; height: 60px; }
-.logo-mark { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.2em; color: var(--strong); }
+.logo-mark { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--strong); }
 .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 .nav-links { display: flex; align-items: center; gap: 26px; margin-left: auto; }
 .nav-links a { position: relative; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding: 4px 0; transition: color 0.2s; }
